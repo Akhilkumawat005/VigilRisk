@@ -6,6 +6,28 @@ Instead of evaluating uncalibrated outlier detectors on randomly shuffled data�
 
 ---
 
+## Demo Video & Screenshots
+
+- **60-Second Annotated Walkthrough (1440×900 H.264 MP4):** [Watch or download `docs/media/vigilrisk_demo_60s.mp4`](docs/media/vigilrisk_demo_60s.mp4)
+
+### Workbench Previews
+
+![Out-of-Time Benchmarks and Calibration Curves](docs/media/01_benchmarks_overview.png)
+
+<details>
+<summary>View additional screenshots (Leakage Audit, Conformal Timelines, Drift Matrix & Triage Queue, Credit Risk PD × LGD × EAD)</summary>
+
+| View | Preview |
+| :--- | :--- |
+| **Temporal Leakage Audit & Risk Brief** | ![Leakage Audit and Brief](docs/media/02_leakage_and_brief.png) |
+| **Conformal Risk Probability Timeline** | ![Conformal Probability Timeline](docs/media/03_conformal_probability.png) |
+| **Conformalized Quantile Regression (Severity)** | ![Conformal Severity CQR](docs/media/04_conformal_severity.png) |
+| **Covariate Drift Matrix & Schema Quarantine** | ![Drift Matrix and Quarantine](docs/media/05_drift_and_quarantine.png) |
+| **Feature Attribution & Analyst Triage Queue** | ![Triage Queue and Disposition](docs/media/06_triage_disposition.png) |
+| **Credit Risk (`PD × LGD × EAD`) Regime Shock** | ![Credit Risk Domain](docs/media/07_credit_risk_pd_lgd_ead.png) |
+
+</details>
+
 ## Key Engineering Capabilities
 
 1. **Schema Quarantine Gate (`src/vigilrisk/ingestion.py`)**
@@ -69,7 +91,9 @@ vigilrisk/
 ├── render.yaml                 # Render Blueprint for one-click Docker web service deploy
 ├── examples/                   # Ready-to-ingest sample CSV batch with schema corruptions
 ├── pyproject.toml              # Python dependencies, ruff, mypy, pytest config
-├── docs/architecture.md        # System flow and design rationale
+├── docs/
+│   ├── architecture.md         # System flow and design rationale
+│   └── media/                  # 60s H.264 walkthrough MP4 & workbench PNG captures
 ├── SECURITY.md                 # Threat model, PII boundary, and disclosure policy
 ├── src/vigilrisk/
 │   ├── api.py                  # Hardened FastAPI server + static UI mount
