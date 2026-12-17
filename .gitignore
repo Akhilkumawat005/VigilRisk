@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Data & Runtime Artifacts
+data/runtime/
+data/uploads/
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+logs/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/tsconfig.tsbuildinfo
+
+# OS & IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

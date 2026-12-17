@@ -1,0 +1,19 @@
+services:
+  vigilrisk:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      VIGILRISK_ENV: production
+      VIGILRISK_HOST: 0.0.0.0
+      VIGILRISK_PORT: 8000
+      VIGILRISK_ENTITY_HASH_SALT: ${VIGILRISK_ENTITY_HASH_SALT:-change-me-in-production-env}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    volumes:
+      - vigilrisk_data:/app/data/runtime
+    restart: unless-stopped
+
+volumes:
+  vigilrisk_data:
