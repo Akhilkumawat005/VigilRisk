@@ -8,7 +8,12 @@ Instead of evaluating uncalibrated outlier detectors on randomly shuffled data�
 
 ## Demo Video & Screenshots
 
-- **60-Second Annotated Walkthrough (1440×900 H.264 MP4):** [Watch or download `docs/media/vigilrisk_demo_60s.mp4`](docs/media/vigilrisk_demo_60s.mp4)
+![VigilRisk Interactive Workbench Walkthrough](docs/media/vigilrisk_demo.gif)
+
+- **Full-Resolution 60s Video (`1440×900` H.264 Main MP4):** [Watch locally (`docs/media/vigilrisk_demo_60s.mp4`)](docs/media/vigilrisk_demo_60s.mp4) · [Browser stream / raw download on GitHub](docs/media/vigilrisk_demo_60s.mp4?raw=1)
+
+> [!NOTE]
+> GitHub strips `<video>` tags that reference repository files, so the animated walkthrough above (`docs/media/vigilrisk_demo.gif`) plays natively in both GitHub and local Markdown previews. To also embed a scrubbable HTML5 `<video>` player directly in GitHub's web view, drag and drop `docs/media/vigilrisk_demo_60s.mp4` into GitHub's README editor.
 
 ### Workbench Previews
 
@@ -93,7 +98,7 @@ vigilrisk/
 ├── pyproject.toml              # Python dependencies, ruff, mypy, pytest config
 ├── docs/
 │   ├── architecture.md         # System flow and design rationale
-│   └── media/                  # 60s H.264 walkthrough MP4 & workbench PNG captures
+│   └── media/                  # Auto-playing README GIF, 60s H.264 MP4 & PNG captures
 ├── SECURITY.md                 # Threat model, PII boundary, and disclosure policy
 ├── src/vigilrisk/
 │   ├── api.py                  # Hardened FastAPI server + static UI mount
