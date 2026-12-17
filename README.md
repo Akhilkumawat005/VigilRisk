@@ -64,8 +64,10 @@ Instead of evaluating uncalibrated outlier detectors on randomly shuffled data�
 vigilrisk/
 ├── .github/workflows/ci.yml    # GitHub Actions (ruff, mypy, pytest, tsc, vitest, vite build)
 ├── .env.example                # Safe environment variable template
-├── Dockerfile                  # Multi-stage Linux container (non-root appuser)
+├── Dockerfile                  # Multi-stage Linux container (non-root appuser, ${PORT:-8000})
 ├── docker-compose.yml          # One-command container deployment
+├── render.yaml                 # Render Blueprint for one-click Docker web service deploy
+├── examples/                   # Ready-to-ingest sample CSV batch with schema corruptions
 ├── pyproject.toml              # Python dependencies, ruff, mypy, pytest config
 ├── docs/architecture.md        # System flow and design rationale
 ├── SECURITY.md                 # Threat model, PII boundary, and disclosure policy
@@ -135,6 +137,15 @@ vigilrisk serve --host 127.0.0.1 --port 8000
 ```bash
 docker compose up --build
 ```
+
+### 5. Deploy Live on Render
+
+VigilRisk includes a [render.yaml](render.yaml) Blueprint configured for Render's Docker runtime (`healthCheckPath: /api/health`, dynamic `$PORT`, auto-generated `VIGILRISK_ENTITY_HASH_SALT`, and `VIGILRISK_SEED_ROWS=1800` sized for `512 MB` free-tier startup):
+
+1. Push the repository to GitHub.
+2. In Render, click **New → Blueprint** and select your repository (or create a **Web Service** with **Runtime: Docker**).
+3. Optionally add `GEMINI_API_KEY` in Render Environment Variables to enable Gemini 4 Hydrogen briefings.
+4. *(Optional)* Attach a persistent Render Disk mounted at `/app/data/runtime` if you want uploaded CSV runs and triage dispositions persisted across restarts; otherwise cold boots auto-seed showcase runs cleanly.
 
 ---
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -56,6 +57,10 @@ class Settings(BaseSettings):
         default="http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000,http://127.0.0.1:8000",
         alias="VIGILRISK_CORS_ORIGINS",
     )
+    vigilrisk_trust_proxy: bool = Field(default=False, alias="VIGILRISK_TRUST_PROXY")
+    vigilrisk_seed_rows: int = Field(
+        default=3600, ge=300, le=50_000, alias="VIGILRISK_SEED_ROWS"
+    )
 
     gemini_api_key: SecretStr | None = Field(default=None, alias="GEMINI_API_KEY")
     vigilrisk_gemini_model: str = Field(default="gemini-4-hydrogen", alias="VIGILRISK_GEMINI_MODEL")
@@ -87,9 +92,13 @@ class Settings(BaseSettings):
 
     @property
     def cors_origin_list(self) -> list[str]:
-        return [
+        origins = [
             origin.strip() for origin in self.vigilrisk_cors_origins.split(",") if origin.strip()
         ]
+        render_url = os.environ.get("RENDER_EXTERNAL_URL", "").strip().rstrip("/")
+        if render_url and render_url not in origins:
+            origins.append(render_url)
+        return origins
 
 
 def resolve_contained_path(candidate: Path | str, allowed_root: Path) -> Path:

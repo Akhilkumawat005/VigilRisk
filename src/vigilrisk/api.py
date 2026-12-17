@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gc
 import logging
 import re
 import time
@@ -65,24 +66,27 @@ class _RateLimiter:
 def _ensure_seed_runs(store: OperationalStore, settings: Settings) -> None:
     if store.list_runs(limit=1):
         return
+    seed_rows = settings.vigilrisk_seed_rows
     execute_pipeline(
         store=store,
         settings=settings,
         profile="ops_telemetry",
         scenario="drift_and_burst",
-        n_rows=3600,
+        n_rows=seed_rows,
         target_alpha=0.10,
         seed=42,
     )
+    gc.collect()
     execute_pipeline(
         store=store,
         settings=settings,
         profile="credit_risk",
         scenario="regime_shock",
-        n_rows=3000,
+        n_rows=max(1200, int(seed_rows * 0.85)),
         target_alpha=0.10,
         seed=7,
     )
+    gc.collect()
 
 
 def create_app(custom_settings: Settings | None = None) -> FastAPI:
@@ -137,6 +141,11 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
 
     def _enforce_rate_limit(request: Request) -> None:
         client_host = request.client.host if request.client else "unknown"
+        if settings.vigilrisk_trust_proxy:
+            forwarded = request.headers.get("x-forwarded-for", "").strip()
+            if forwarded:
+                # Take the first client hop forwarded by the edge proxy
+                client_host = forwarded.split(",")[0].strip()[:64] or client_host
         if not limiter.allow(client_host):
             raise HTTPException(status_code=429, detail="Rate limit exceeded; retry shortly.")
 

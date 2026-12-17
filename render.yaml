@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: vigilrisk
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: VIGILRISK_ENV
+        value: production
+      - key: VIGILRISK_TRUST_PROXY
+        value: "true"
+      - key: VIGILRISK_SEED_ROWS
+        value: "1800"
+      - key: VIGILRISK_ENTITY_HASH_SALT
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false

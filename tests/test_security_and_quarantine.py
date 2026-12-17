@@ -120,3 +120,29 @@ def test_api_security_headers_and_input_validation(tmp_path) -> None:
         json={"disposition_label": "false_positive", "note": "test"},
     )
     assert bad_alert.status_code == 400
+
+
+def test_render_cors_and_proxy_rate_limit_headers(tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv("RENDER_EXTERNAL_URL", "https://vigilrisk-demo.onrender.com/")
+    settings = Settings(
+        VIGILRISK_DATA_DIR=str(tmp_path),
+        VIGILRISK_SQLITE_PATH=str(tmp_path / "ops.db"),
+        VIGILRISK_DUCKDB_PATH=str(tmp_path / "analytics.duckdb"),
+        VIGILRISK_TRUST_PROXY=True,
+        VIGILRISK_SEED_ROWS=400,
+    )
+    assert "https://vigilrisk-demo.onrender.com" in settings.cors_origin_list
+
+    client = TestClient(create_app(settings))
+    res = client.post(
+        "/api/runs/execute",
+        headers={"X-Forwarded-For": "203.0.113.10, 10.0.0.1"},
+        json={
+            "profile": "ops_telemetry",
+            "scenario": "clean_baseline",
+            "n_rows": 400,
+            "target_alpha": 0.10,
+            "seed": 1,
+        },
+    )
+    assert res.status_code == 200
